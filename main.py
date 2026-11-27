@@ -9,6 +9,7 @@
 from machine import Pin, SPI, ADC # pyright: ignore[reportMissingImports]
 import utime # pyright: ignore[reportMissingImports]
 import max7219 # pyright: ignore[reportMissingImports]
+import random
 
 
 spi = SPI(0, baudrate=10000000, polarity=1, phase=0, sck=Pin(2), mosi=Pin(3))
@@ -43,30 +44,26 @@ def readkeypad():
     else:
         return "nothing"
 
-# Unconditionally execute the loop
-def screensaver():
-    while True:
-        for x in range(8):
-            for y in range(8):
-                # Clear the display (frame buffer)
-                display.fill(0)
-                # Set a pixel at (x, y) to white (in the frame buffer)
-                display.pixel(x, y, 1)
-                # Show the frame buffer content on the display
-                display.show()
-                # Set the Scrolling speed. Here it is 100mS.
-                utime.sleep_ms(1)
-
-
+ 
 
 def main():
     x = 3
     y = 3
+    points = 0
+    fy = random.randrange(8)
+    fx = random.randrange(8)
     while True:
+        print(points)
         display.fill(0)
         display.pixel(x, y, 1)
+        display.pixel(fx, fy, 1)
         display.show()
         button = readkeypad()
+        if fx == x and fy == y:
+            points += 1
+            while fx == x and fy == y:
+                fx = random.randrange(8)
+                fy = random.randrange(8)
         if button == "right" and x > 0:
             x -= 1
         elif button == "left" and x < 7:
@@ -75,8 +72,16 @@ def main():
             y += 1
         elif button == "down" and y > 0:
             y -= 1
+
         utime.sleep_ms(100)
-        
+        if points == 5:
+            display.fill(0)
+            display.fill(1)
+            display.show()
+            break
+
+
+
 if __name__ == "__main__":
     main()
 

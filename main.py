@@ -58,7 +58,6 @@ def main():
     fy = random.randrange(8)
     fx = random.randrange(8)
     while True:
-        print(points)
         display.fill(0)
         display.pixel(x, y, 1)
         display.pixel(fx, fy, 1)
@@ -79,15 +78,15 @@ def main():
             y -= 1
 
         if points == 1:
-            led1.value(0)
+            led1.value(1)
         elif points == 2:
-            led2.value(0)
+            led2.value(1)
         elif points == 3:
-            led3.value(0)
+            led3.value(1)
         elif points == 4:
-            led4.value(0)
+            led4.value(1)
         elif points == 5:
-            led5.value(0)
+            led5.value(1)
             display.fill(0)
             display.fill(1)
             display.show()

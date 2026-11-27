@@ -28,6 +28,11 @@ display.show()
 utime.sleep_ms(1000)
 
 keypad = ADC(Pin(26))
+led1 = Pin(20, Pin.OUT)
+led2 = Pin(19, Pin.OUT)
+led3 = Pin(18, Pin.OUT)
+led4 = Pin(17, Pin.OUT)
+led5 = Pin(16, Pin.OUT)
 
 def readkeypad():
     val = keypad.read_u16()
@@ -73,13 +78,22 @@ def main():
         elif button == "down" and y > 0:
             y -= 1
 
-        utime.sleep_ms(100)
-        if points == 5:
+        if points == 1:
+            led1.value(0)
+        elif points == 2:
+            led2.value(0)
+        elif points == 3:
+            led3.value(0)
+        elif points == 4:
+            led4.value(0)
+        elif points == 5:
+            led5.value(0)
             display.fill(0)
             display.fill(1)
             display.show()
             break
 
+        utime.sleep_ms(100)
 
 
 if __name__ == "__main__":
